@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795981604260,
+  "lastUpdate": 1796109239538,
   "repoUrl": "https://github.com/carvel-dev/kapp-controller",
   "entries": {
     "Benchmark": [
@@ -25103,6 +25103,102 @@ window.BENCHMARK_DATA = {
           {
             "name": "Benchmark_pkgr_with_50_packages - DeploySeconds",
             "value": 1.063,
+            "unit": "DeploySeconds",
+            "extra": "1 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "59133308+himsngh@users.noreply.github.com",
+            "name": "Himanshu",
+            "username": "himsngh"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7a944dc21786a97d44453e256fa407a50315490b",
+          "message": "Run updateValidation when updating Package and PackageMetadata (#1888)\n\nPackageCRDREST.Update and PackageMetadataCRDREST.Update run\ncreateValidation when the object does not exist in the namespace and\nthe update is turned into a create, but never run updateValidation\nwhen an existing object is updated. updateValidation is how the\ngeneric apiserver applies validating admission (validating webhooks\nand ValidatingAdmissionPolicy) to update requests, so admission\nconfigured for UPDATE on packages or packagemetadatas in\ndata.packaging.carvel.dev was skipped for updates of existing objects.\n\nCall updateValidation with the updated and the existing object before\nthe update is persisted, in both REST implementations.\n\nChanges:\n\n1. pkg/apiserver/registry/datapackaging/package_crd_rest.go\n2. pkg/apiserver/registry/datapackaging/package_metadata_crd_rest.go\n   - Call updateValidation when updating an existing object\n\n3. pkg/apiserver/registry/datapackaging/package_crd_rest_test.go\n4. pkg/apiserver/registry/datapackaging/package_metadata_crd_rest_test.go\n   - Add tests verifying updateValidation is called with the updated\n     and existing objects, and that a validation error is returned and\n     the stored object is left unchanged\n\nSigned-off-by: Himanshu Singh <himansh.singh3@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T12:35:36+05:30",
+          "tree_id": "33ff4ccb59e223248f1ee88fd9c52eec1cfb55fa",
+          "url": "https://github.com/carvel-dev/kapp-controller/commit/7a944dc21786a97d44453e256fa407a50315490b"
+        },
+        "date": 1796109236673,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "Benchmark_pkgr_with_500_packages",
+            "value": 35341767596,
+            "unit": "ns/op\t        18.85 DeleteSeconds\t        16.47 DeploySeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_500_packages - ns/op",
+            "value": 35341767596,
+            "unit": "ns/op",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_500_packages - DeleteSeconds",
+            "value": 18.85,
+            "unit": "DeleteSeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_500_packages - DeploySeconds",
+            "value": 16.47,
+            "unit": "DeploySeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_100_packages",
+            "value": 8926652089,
+            "unit": "ns/op\t         5.124 DeleteSeconds\t         3.716 DeploySeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_100_packages - ns/op",
+            "value": 8926652089,
+            "unit": "ns/op",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_100_packages - DeleteSeconds",
+            "value": 5.124,
+            "unit": "DeleteSeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_100_packages - DeploySeconds",
+            "value": 3.716,
+            "unit": "DeploySeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_50_packages",
+            "value": 5265374391,
+            "unit": "ns/op\t         4.114 DeleteSeconds\t         1.058 DeploySeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_50_packages - ns/op",
+            "value": 5265374391,
+            "unit": "ns/op",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_50_packages - DeleteSeconds",
+            "value": 4.114,
+            "unit": "DeleteSeconds",
+            "extra": "1 times\n4 procs"
+          },
+          {
+            "name": "Benchmark_pkgr_with_50_packages - DeploySeconds",
+            "value": 1.058,
             "unit": "DeploySeconds",
             "extra": "1 times\n4 procs"
           }
