@@ -67,21 +67,21 @@
   version: v3.13.3
 - checksums:
     linux:
-      amd64: cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10
-      arm64: 6b8dc4333c53a5a57c9e5834e3a48f92605d7154014cd07269ff3327db5d37f4
+      amd64: 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd
+      arm64: 2d6f8a8c3eb30f365103993601a71fce71e57eeccf6a4c43c42192f899eab436
   dev: false
   name: age
   repo: FiloSottile/age
   tarballSubpath: age/age
   urlTemplate: https://github.com/FiloSottile/age/releases/download/{{.Version}}/age-{{.Version}}-{{.OS}}-{{.Arch}}.tar.gz
-  version: v1.3.2
+  version: v1.4.0
 - checksums:
     linux:
-      amd64: a39b0c97695069d95d276d99be0f5dbabb081d801bfdc9ba49b76efaf94e2369
-      arm64: 0d729be30d52c952ca38fc9dcb692caa09d8463fa0b64df5781312779183fbcd
+      amd64: 6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81
+      arm64: 20b99a70821f358413318d80c956d36214aa98f61307af19130d31c3490b8451
   dev: false
   name: cue
   repo: cue-lang/cue
   tarballSubpath: cue
   urlTemplate: https://github.com/cue-lang/cue/releases/download/{{.Version}}/cue_{{.Version}}_{{.OS}}_{{.Arch}}.tar.gz
-  version: v0.17.1
+  version: v0.18.0
