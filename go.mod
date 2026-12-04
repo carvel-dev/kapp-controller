@@ -3,7 +3,7 @@ module carvel.dev/kapp-controller
 go 1.27.4
 
 require (
-	carvel.dev/vendir v0.46.2
+	carvel.dev/vendir v0.46.3
 	github.com/blang/semver/v4 v4.0.0
 	github.com/carvel-dev/semver/v4 v4.0.1
 	github.com/cppforlife/go-cli-ui v0.0.0-20220520125801-e45d9169a663
