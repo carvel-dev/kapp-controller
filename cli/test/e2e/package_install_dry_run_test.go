@@ -80,6 +80,7 @@ status:
 
 		output := kappCtrl.Run([]string{"package", "install", "-i", "test", "-p", "test.carvel.dev", "--version", "1.0.0", "--dry-run"})
 		require.Contains(t, output, expectedOutput)
+		require.NotContains(t, output, "Succeeded")
 	})
 
 	logger.Section("package install dry-run with service account", func() {

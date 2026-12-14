@@ -167,12 +167,23 @@ func configureTTY(o *KctrlOptions, cmd *cobra.Command) {
 
 		_, defaultTTY := cmd.Annotations[app.TTYByDefaultKey]
 		cmd.Flags().BoolVar(&forceTTY, "tty", defaultTTY, "Force TTY-like output")
-		cobrautil.VisitCommands(cmd, cobrautil.WrapRunEForCmd(func(*cobra.Command, []string) error {
-			o.ui.EnableTTY(forceTTY)
+		cobrautil.VisitCommands(cmd, cobrautil.WrapRunEForCmd(func(cmd *cobra.Command, _ []string) error {
+			o.ui.EnableTTY(forceTTY && !dryRunWithoutTTYFlag(cmd))
 			return nil
 		}))
 	}
 	cobrautil.VisitCommands(cmd, cobrautil.ReconfigureLeafCmds(configureTTYFlag))
+}
+
+// dryRunWithoutTTYFlag reports whether --dry-run is set on a command whose --tty
+// flag was left at its default. A dry run prints YAML meant to be piped into other
+// tools, so the TTY-only status lines (e.g. "Succeeded") must stay off stdout.
+func dryRunWithoutTTYFlag(cmd *cobra.Command) bool {
+	if cmd.Flags().Changed("tty") {
+		return false
+	}
+	dryRun := cmd.Flags().Lookup("dry-run")
+	return dryRun != nil && dryRun.Value.String() == "true"
 }
 
 func AddPackageCommands(o *KctrlOptions, cmd *cobra.Command, flagsFactory cmdcore.FlagsFactory, opts cmdcore.PackageCommandTreeOpts) {
