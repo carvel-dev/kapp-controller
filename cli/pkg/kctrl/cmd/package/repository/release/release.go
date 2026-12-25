@@ -59,7 +59,7 @@ func NewReleaseCmd(o *ReleaseOptions) *cobra.Command {
 	cmd.Flags().StringVar(&o.chdir, "chdir", "", "Location of the working directory")
 	cmd.Flags().StringVar(&o.outputLocation, "copy-to", "", "Output location for pkgrepo-build.yml")
 	cmd.Flags().BoolVar(&o.debug, "debug", false, "Include debug output")
-	cmd.Flags().StringVarP(&o.tag, "tag", "t", "", "Tag pushed with imgpkg bundle (default build-<TIMESTAMP>)")
+	cmd.Flags().StringVarP(&o.tag, "tag", "t", "", "Tag pushed with imgpkg bundle (defaults to the version with + replaced by _)")
 
 	return cmd
 }
@@ -159,15 +159,10 @@ func (o *ReleaseOptions) Run() error {
 
 	var bundleURL string
 
-	tag := o.pkgRepoVersion
-	if o.tag != "" {
-		tag = o.tag
-	}
-
 	switch {
 	case pkgRepoBuild.Spec.Export.ImgpkgBundle != nil:
 		imgpkgRunner := ImgpkgRunner{
-			BundlePath:        fmt.Sprintf("%s:%s", pkgRepoBuild.Spec.Export.ImgpkgBundle.Image, tag),
+			BundlePath:        fmt.Sprintf("%s:%s", pkgRepoBuild.Spec.Export.ImgpkgBundle.Image, o.bundleTag()),
 			Paths:             []string{"packages"},
 			UseKbldImagesLock: true,
 			ImgLockFilepath:   tempImgpkgLockPath,
@@ -189,6 +184,14 @@ func (o *ReleaseOptions) Run() error {
 	o.ui.PrintInformationalText("1. Add the package repository to the cluster by running `package repository add`\n" +
 		"2. Alternatively, apply 'package-repository.yml' directly to your cluster.\n")
 	return nil
+}
+
+func (o *ReleaseOptions) bundleTag() string {
+	if o.tag != "" {
+		return o.tag
+	}
+	// OCI tags cannot contain the SemVer build metadata separator.
+	return strings.ReplaceAll(o.pkgRepoVersion, "+", "_")
 }
 
 func (o *ReleaseOptions) getPackageRepositoryBuild(pkgRepoBuildFilePath string) (*build.PackageRepoBuild, error) {
